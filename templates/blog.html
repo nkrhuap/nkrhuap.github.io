@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Estudos — {{ site.author }}{% endblock %}
+{% block title %}{{ site.author }}{% endblock %}
 {% block description %}{{ site.bio }}{% endblock %}
 
 {% block content %}
@@ -11,10 +11,11 @@
   <ul class="post-list">
     {% for post in posts %}
     <li class="post-item">
+      {% if post.date %}
       <div class="post-meta">
-        {% if post.date %}<time>{{ post.date }}</time><span aria-hidden="true">·</span>{% endif %}
-        <span>{{ post.reading_time_min }} min de leitura</span>
+        <time>{{ post.date }}</time>
       </div>
+      {% endif %}
       <a class="post-title" href="{{ post.url }}">{{ post.title }}</a>
       {% if post.summary %}<p class="post-summary">{{ post.summary }}</p>{% endif %}
       {% if post.tags %}
