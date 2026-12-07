@@ -111,6 +111,7 @@ u:hover {
 .profile-links {
   display: flex;
   gap: 1.25rem;
+  font-family: var(--geist-mono);
   font-size: 0.875rem;
   font-weight: 500;
 }

@@ -5,7 +5,7 @@
 
 {% block content %}
 <article class="article">
-  <a class="back-link" href="/">← Voltar para estudos</a>
+  <a class="back-link" href="/">← Voltar</a>
 
   <header class="article-header">
     <div class="kicker">Sobre Mim</div>
@@ -22,10 +22,11 @@
     <p>{{ site.bio }}</p>
   </div>
 
-  {% if site.github or site.linkedin or site.email %}
+  {% if site.github or site.linkedin or site.youtube or site.email %}
   <div class="profile-links">
     {% if site.github %}<a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
     {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+    {% if site.youtube %}<a href="{{ site.youtube }}" target="_blank" rel="noopener">YouTube</a>{% endif %}
     {% if site.email %}<a href="mailto:{{ site.email }}">Contato</a>{% endif %}
   </div>
   {% endif %}

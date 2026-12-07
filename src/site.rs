@@ -32,6 +32,7 @@ pub struct SiteConfig {
     pub bio: String,
     pub github: String,
     pub linkedin: String,
+    pub youtube: String,
     pub email: String,
     pub building: Vec<ProjectItem>,
     pub projects: Vec<ProjectItem>,
@@ -49,6 +50,7 @@ impl Default for SiteConfig {
             Tenho grande interesse no mundo da computação de alto desempenho e redes de baixa latência, o low-level brilha meus olhos.".to_string(),
             github: "https://github.com/nkrhuap".to_string(),
             linkedin: "https://www.linkedin.com/in/henzo-ayres".to_string(),
+            youtube: "https://www.youtube.com/@nkrhuap".to_string(),
             email: "".to_string(),
             building: vec![
                 ProjectItem {
