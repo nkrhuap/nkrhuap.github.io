@@ -41,10 +41,12 @@ pub struct SiteConfig {
 impl Default for SiteConfig {
     fn default() -> Self {
         Self {
-            title: "Henzo Ayres — nkrhuap".to_string(),
-            author: "Henzo Ayres • nkrhuap".to_string(),
-            role: "Neuromantecista".to_string(),
-            bio: "Iniciei minha carreira na Locaweb, empresa nacional brasileira de hospedagem de sites, onde fui Analista de Suporte Técnico N1 e N2 por volta de dois anos. Deixei a Locaweb em dezembro de 2025 e desde então venho me empenhando para desenvolver projetos pessoais. Tenho grande interesse no mundo da computação de alto desempenho e redes de baixa latência, o low-level brilha meus olhos.".to_string(),
+            title: "Henzo Ayres, nkrhuap".to_string(),
+            author: "Henzo Ayres, nkrhuap".to_string(),
+            role: "Suporte à Infraestrutura, DevOps e interessado em low-level".to_string(),
+            bio: "Iniciei minha carreira na Locaweb, empresa nacional brasileira de hospedagem de sites, onde fui Analista de Suporte Técnico N1 e N2
+            por volta de dois anos. Deixei a Locaweb em dezembro de 2025 e desde então venho me empenhando para desenvolver projetos pessoais. 
+            Tenho grande interesse no mundo da computação de alto desempenho e redes de baixa latência, o low-level brilha meus olhos.".to_string(),
             github: "https://github.com/nkrhuap".to_string(),
             linkedin: "https://www.linkedin.com/in/henzo-ayres".to_string(),
             email: "".to_string(),
