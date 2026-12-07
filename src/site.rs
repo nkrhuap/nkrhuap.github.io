@@ -3,13 +3,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use minijinja::{Environment, context, path_loader};
+use minijinja::{_loader, Environment};
 use serde::Serialize;
 use walkdir::WalkDir;
 
 use crate::comments::sync_comments;
 use crate::markdown::render_markdown;
-use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
+use crate::notion::{Post, notion_document, slugify, strip_notion_id};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ProjectItem {
@@ -52,9 +52,19 @@ impl Default for SiteConfig {
             email: "".to_string(),
             building: vec![
                 ProjectItem {
-                    title: "nkrhuap_ssg".to_string(),
-                    url: "https://github.com/nkrhuap/nkrhuap.github.io".to_string(),
-                    description: "Gerador estático em Rust para converter notas do Notion em HTML minimalista.".to_string(),
+                    title: "nkrhuap-engine".to_string(),
+                    url: "https://github.com/nkrhuap/nkrhuap-engine".to_string(),
+                    description: "Um motor gráfico e computacional de baixo nível em C++23 e Vulkan 1.4, consumido por um cliente em Rust.".to_string(),
+                },
+                 ProjectItem {
+                    title: "nkrhuap-cloud-native-lab".to_string(),
+                    url: "https://github.com/nkrhuap/nkrhuap-cloud-native-lab".to_string(),
+                    description: "Um laboratório K8s para funções de rede O-RAN/O-Cloud para sistemas distribuídos de baixa latência em Rust.".to_string(),
+                },
+                 ProjectItem {
+                    title: "nkrhuap-p2p-nic".to_string(),
+                    url: "https://github.com/nkrhuap/nkrhuap-p2p-nic".to_string(),
+                    description: "Ainda prototipando este aqui...".to_string(),
                 },
             ],
             projects: vec![
