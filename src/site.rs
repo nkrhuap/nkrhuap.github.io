@@ -1,0 +1,186 @@
+use std::collections::HashSet;
+use std::fs;
+use std::path::{Path, PathBuf};
+
+use anyhow::{Context, Result};
+use minijinja::{Environment, context, path_loader};
+use serde::Serialize;
+use walkdir::WalkDir;
+
+use crate::markdown::render_markdown;
+use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
+
+#[derive(Debug, Clone, Serialize)]
+pub struct SiteConfig {
+    pub title: String,
+    pub author: String,
+    pub role: String,
+    pub bio: String,
+    pub github: String,
+    pub linkedin: String,
+    pub email: String,
+}
+
+impl Default for SiteConfig {
+    fn default() -> Self {
+        Self {
+            title: "nkrhuap — Estudos & Perfil".to_string(),
+            author: "nkrhuap".to_string(),
+            role: "Software Engineer & Systems Student".to_string(),
+            bio: "Anotações de estudos pessoais sobre sistemas distribuídos, infraestrutura, Rust e engenharia de software.".to_string(),
+            github: "https://github.com/nkrhuap".to_string(),
+            linkedin: "".to_string(),
+            email: "".to_string(),
+        }
+    }
+}
+
+pub fn build_site(
+    content_dir: &Path,
+    templates_dir: &Path,
+    static_dir: &Path,
+    dist_dir: &Path,
+    site: &SiteConfig,
+) -> Result<usize> {
+    if dist_dir.exists() {
+        fs::remove_dir_all(dist_dir)
+            .with_context(|| format!("Failed to clean output directory {}", dist_dir.display()))?;
+    }
+    fs::create_dir_all(dist_dir)
+        .with_context(|| format!("Failed to create output directory {}", dist_dir.display()))?;
+
+    if static_dir.exists() {
+        let target_static = dist_dir.join("static");
+        copy_dir_all(static_dir, &target_static)?;
+    }
+
+    let posts = load_posts(content_dir, dist_dir)?;
+
+    let mut env = Environment::new();
+    env.set_loader(path_loader(templates_dir));
+
+    let index_tmpl = env
+        .get_template("index.html")
+        .context("Missing templates/index.html")?;
+    let index_html = index_tmpl.render(context! {
+        site => site,
+        posts => &posts,
+    })?;
+    fs::write(dist_dir.join("index.html"), index_html)?;
+
+    let post_tmpl = env
+        .get_template("post.html")
+        .context("Missing templates/post.html")?;
+
+    for post in &posts {
+        let post_dir = dist_dir.join("posts").join(&post.slug);
+        fs::create_dir_all(&post_dir)?;
+        let post_html = post_tmpl.render(context! {
+            site => site,
+            post => post,
+        })?;
+        fs::write(post_dir.join("index.html"), post_html)?;
+    }
+
+    Ok(posts.len())
+}
+
+fn load_posts(content_dir: &Path, dist_dir: &Path) -> Result<Vec<Post>> {
+    if !content_dir.exists() {
+        return Ok(Vec::new());
+    }
+
+    let mut posts = Vec::new();
+    let mut used_slugs = HashSet::new();
+
+    for entry in WalkDir::new(content_dir)
+        .into_iter()
+        .filter_map(Result::ok)
+        .filter(|e| e.file_type().is_file())
+    {
+        let path = entry.path();
+        let is_md = path
+            .extension()
+            .and_then(|e| e.to_str())
+            .is_some_and(|e| e.eq_ignore_ascii_case("md"));
+
+        if !is_md {
+            if let Ok(rel) = path.strip_prefix(content_dir) {
+                let dest = dist_dir.join("assets").join(rel);
+                if let Some(parent) = dest.parent() {
+                    fs::create_dir_all(parent)?;
+                }
+                fs::copy(path, &dest)?;
+            }
+            continue;
+        }
+
+        let raw = fs::read_to_string(path)
+            .with_context(|| format!("Failed to read markdown file {}", path.display()))?;
+        let stem = path
+            .file_stem()
+            .and_then(|s| s.to_str())
+            .unwrap_or("post");
+
+        let parsed = parse_notion_document(&raw, stem);
+        if parsed.draft {
+            continue;
+        }
+
+        let base_slug = slugify(strip_notion_id(stem));
+        let slug = unique_slug(&base_slug, &mut used_slugs);
+        let rendered = render_markdown(&parsed.body_markdown);
+        let summary = parsed.summary.unwrap_or(rendered.excerpt);
+
+        posts.push(Post {
+            title: parsed.title,
+            url: format!("/posts/{slug}/"),
+            slug,
+            date: parsed.date.unwrap_or_default(),
+            tags: parsed.tags,
+            summary,
+            reading_time_min: rendered.reading_time_min,
+            html: rendered.html,
+        });
+    }
+
+    posts.sort_by(|a, b| {
+        b.date
+            .cmp(&a.date)
+            .then_with(|| a.title.to_lowercase().cmp(&b.title.to_lowercase()))
+    });
+
+    Ok(posts)
+}
+
+fn unique_slug(base: &str, used: &mut HashSet<String>) -> String {
+    if used.insert(base.to_string()) {
+        return base.to_string();
+    }
+    let mut idx = 2usize;
+    loop {
+        let candidate = format!("{base}-{idx}");
+        if used.insert(candidate.clone()) {
+            return candidate;
+        }
+        idx += 1;
+    }
+}
+
+fn copy_dir_all(src: &Path, dst: &Path) -> Result<()> {
+    fs::create_dir_all(dst)?;
+    for entry in WalkDir::new(src).into_iter().filter_map(Result::ok) {
+        let path = entry.path();
+        let rel: PathBuf = path.strip_prefix(src)?.to_path_buf();
+        let target = dst.join(rel);
+        if entry.file_type().is_dir() {
+            fs::create_dir_all(&target)?;
+        } else if entry.file_type().is_file() {
+            if let Some(parent) = target.parent() {
+                fs::create_dir_all(parent)?;
+            }
+            fs::copy(path, &target)?;
+        }
+    }
+    Ok(())
+}
