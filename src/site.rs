@@ -24,13 +24,13 @@ pub struct SiteConfig {
 impl Default for SiteConfig {
     fn default() -> Self {
         Self {
-            title: "nkrhuap — Estudos & Perfil".to_string(),
+            title: "Henzo Ayres — nkrhuap".to_string(),
             author: "nkrhuap".to_string(),
-            role: "Software Engineer & Systems Student".to_string(),
-            bio: "Anotações de estudos pessoais sobre sistemas distribuídos, infraestrutura, Rust e engenharia de software.".to_string(),
+            role: "Neuromantecista".to_string(),
+            bio: "Anotações de estudos pessoais sobre sistemas distribuídos, infraestrutura e engenharia de software.".to_string(),
             github: "https://github.com/nkrhuap".to_string(),
-            linkedin: "".to_string(),
-            email: "".to_string(),
+            linkedin: "https://www.linkedin.com/in/henzo-ayres".to_string(),
+            email: "Por enquanto, não.".to_string(),
         }
     }
 }
@@ -117,10 +117,7 @@ fn load_posts(content_dir: &Path, dist_dir: &Path) -> Result<Vec<Post>> {
 
         let raw = fs::read_to_string(path)
             .with_context(|| format!("Failed to read markdown file {}", path.display()))?;
-        let stem = path
-            .file_stem()
-            .and_then(|s| s.to_str())
-            .unwrap_or("post");
+        let stem = path.file_stem().and_then(|s| s.to_str()).unwrap_or("post");
 
         let parsed = parse_notion_document(&raw, stem);
         if parsed.draft {
