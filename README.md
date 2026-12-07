@@ -13,4 +13,3 @@ nkrhuap.github.io/
 ├── static/              # CSS minimalista, fontes, favicon
 └── dist/                # Saída gerada (ignorada no git por causa do GitHub Actions)
 ```
-```
