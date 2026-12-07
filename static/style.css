@@ -193,7 +193,7 @@ u:hover {
 
 /* Seção Agora / Now */
 .now-section {
-  max-width: 65ch;
+  max-width: 84ch;
   margin-bottom: 4.5rem;
 }
 
@@ -240,7 +240,7 @@ u:hover {
 .build-comment {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 1.5rem;
   font-size: 0.92rem;
 }
