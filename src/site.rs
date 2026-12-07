@@ -7,6 +7,7 @@ use minijinja::{Environment, context, path_loader};
 use serde::Serialize;
 use walkdir::WalkDir;
 
+use crate::comments::sync_comments;
 use crate::markdown::render_markdown;
 use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
 
@@ -40,6 +41,8 @@ pub fn build_site(
     templates_dir: &Path,
     static_dir: &Path,
     dist_dir: &Path,
+    comments_path: &Path,
+    new_comment: Option<&str>,
     site: &SiteConfig,
 ) -> Result<usize> {
     if dist_dir.exists() {
@@ -55,6 +58,7 @@ pub fn build_site(
     }
 
     let posts = load_posts(content_dir, dist_dir)?;
+    let comments = sync_comments(comments_path, new_comment)?;
 
     let mut env = Environment::new();
     env.set_loader(path_loader(templates_dir));
@@ -65,6 +69,7 @@ pub fn build_site(
     let index_html = index_tmpl.render(context! {
         site => site,
         posts => &posts,
+        comments => &comments,
     })?;
     fs::write(dist_dir.join("index.html"), index_html)?;
 
