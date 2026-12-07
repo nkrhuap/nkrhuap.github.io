@@ -68,6 +68,27 @@ pub fn build_site(
     })?;
     fs::write(dist_dir.join("index.html"), index_html)?;
 
+    let sobre_tmpl = env
+        .get_template("sobre.html")
+        .context("Missing templates/sobre.html")?;
+    let sobre_dir = dist_dir.join("sobre");
+    fs::create_dir_all(&sobre_dir)?;
+    let sobre_html = sobre_tmpl.render(context! {
+        site => site,
+    })?;
+    fs::write(sobre_dir.join("index.html"), sobre_html)?;
+
+    let blog_tmpl = env
+        .get_template("blog.html")
+        .context("Missing templates/blog.html")?;
+    let blog_dir = dist_dir.join("blog");
+    fs::create_dir_all(&blog_dir)?;
+    let blog_html = blog_tmpl.render(context! {
+        site => site,
+        posts => &posts,
+    })?;
+    fs::write(blog_dir.join("index.html"), blog_html)?;
+
     let post_tmpl = env
         .get_template("post.html")
         .context("Missing templates/post.html")?;

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Sobre Mim — {{ site.author }}{% endblock %}
+{% block description %}{{ site.bio }}{% endblock %}
+
+{% block content %}
+<article class="article">
+  <a class="back-link" href="/">← Voltar para estudos</a>
+
+  <header class="article-header">
+    <div class="kicker">Sobre Mim</div>
+    <h1>{{ site.author }}</h1>
+    <p class="role">{{ site.role }}</p>
+  </header>
+
+  <div class="prose">
+    <p>{{ site.bio }}</p>
+  </div>
+
+  {% if site.github or site.linkedin or site.email %}
+  <div class="profile-links">
+    {% if site.github %}<a href="{{ site.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+    {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+    {% if site.email %}<a href="mailto:{{ site.email }}">Contato</a>{% endif %}
+  </div>
+  {% endif %}
+</article>
+{% endblock %}
