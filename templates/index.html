@@ -2,7 +2,12 @@
 
 {% block content %}
 <section id="sobre-mim" class="profile">
-  <h1>{{ site.author }}</h1>
+  <h1 class="author-title">
+    <svg class="asterisk-icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="m11.875 10 5.087 2.938-.937 1.624-5.087-2.937V17.5H9.063v-5.875l-5.088 2.938-.937-1.626L8.125 10 3.038 7.063l.937-1.625 5.088 2.937V2.5h1.874v5.875l5.088-2.937.938 1.625z"/>
+    </svg>
+    <span>{{ site.author }}</span>
+  </h1>
   <p class="role">{{ site.role }}</p>
   <p class="bio">{{ site.bio }}</p>
   <div class="profile-links">
