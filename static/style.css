@@ -9,6 +9,10 @@
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --geist-mono: "Geist Mono", var(--mono);
+  /* Distância do sublinhado. IBM Plex Sans: descendentes até -0.212em.
+     Abaixo de ~0.2em a linha cruza os descendentes e as quebras ficam visíveis. */
+  --underline-offset: 0.16em;
+  --underline-offset-hover: 0.13em;
 }
 
 *,
@@ -38,7 +42,16 @@ u {
   text-decoration-style: solid;
   text-decoration-thickness: 1px;
   text-decoration-skip-ink: auto;
-  text-underline-offset: 0.2em;
+  text-underline-offset: var(--underline-offset);
+  transition:
+    color 0.3s ease,
+    text-decoration-color 0.3s ease,
+    text-underline-offset 0.3s ease;
+}
+
+a:hover,
+u:hover {
+  text-underline-offset: var(--underline-offset-hover);
 }
 
 .container {
@@ -106,8 +119,6 @@ u {
   color: var(--text);
   text-decoration-line: underline;
   text-decoration-color: var(--subtle);
-  text-underline-offset: 0.2em;
-  transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
 .profile-links a:hover {
@@ -161,8 +172,6 @@ u {
   color: var(--text);
   text-decoration-line: underline;
   text-decoration-color: rgba(255, 255, 255, 0.22);
-  text-underline-offset: 0.2em;
-  transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
 .col-link-plain {
@@ -213,8 +222,6 @@ u {
   color: var(--text);
   text-decoration-line: underline;
   text-decoration-color: rgba(255, 255, 255, 0.22);
-  text-underline-offset: 0.2em;
-  transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
 .now-prose a:hover {
@@ -295,8 +302,6 @@ u {
   color: var(--text);
   text-decoration-line: underline;
   text-decoration-color: rgba(255, 255, 255, 0.22);
-  text-underline-offset: 0.2em;
-  transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
 .post-title:hover {
@@ -335,7 +340,6 @@ u {
   font-weight: 500;
   color: var(--subtle);
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 
 .back-link:hover {
@@ -447,8 +451,6 @@ u {
 .prose a {
   color: var(--text);
   text-decoration-color: rgba(255, 255, 255, 0.22);
-  text-underline-offset: 0.2em;
-  transition: color 0.3s ease, text-decoration-color 0.3s ease;
 }
 
 .prose a:hover {
