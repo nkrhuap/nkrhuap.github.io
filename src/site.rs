@@ -30,7 +30,7 @@ impl Default for SiteConfig {
             bio: "Anotações de estudos pessoais sobre sistemas distribuídos, infraestrutura e engenharia de software.".to_string(),
             github: "https://github.com/nkrhuap".to_string(),
             linkedin: "https://www.linkedin.com/in/henzo-ayres".to_string(),
-            email: "Por enquanto, não.".to_string(),
+            email: "".to_string(),
         }
     }
 }
