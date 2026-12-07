@@ -13,6 +13,66 @@
     {% if site.linkedin %}<a href="{{ site.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
     {% if site.email %}<a href="mailto:{{ site.email }}">Contato</a>{% endif %}
   </div>
+</section>
+
+<section id="estudos" class="three-col-grid" aria-label="Projetos e Estudos">
+  <div class="grid-col">
+    <h2 class="col-heading">Desenvolvendo</h2>
+    <ul class="col-list">
+      {% for item in site.building %}
+      <li class="col-item">
+        {% if item.url %}
+        <a class="col-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+        {% else %}
+        <span class="col-link-plain">{{ item.title }}</span>
+        {% endif %}
+        <p class="col-desc">{{ item.description }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="grid-col">
+    <h2 class="col-heading">Projetos</h2>
+    <ul class="col-list">
+      {% for item in site.projects %}
+      <li class="col-item">
+        {% if item.url %}
+        <a class="col-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+        {% else %}
+        <span class="col-link-plain">{{ item.title }}</span>
+        {% endif %}
+        <p class="col-desc">{{ item.description }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="grid-col">
+    <h2 class="col-heading">Estudos &amp; Anotações</h2>
+    {% if posts %}
+    <ul class="col-list">
+      {% for post in posts %}
+      <li class="col-item">
+        <a class="col-link" href="{{ post.url }}">{{ post.title }}</a>
+        {% if post.summary %}<p class="col-desc">{{ post.summary }}</p>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="empty">Nenhum estudo publicado ainda.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section id="agora" class="now-section">
+  <h2 class="col-heading">Agora</h2>
+  <div class="now-prose">
+    {% for paragraph in site.now.paragraphs %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+  </div>
+
   {% if comments %}
   <div class="build-comments" aria-label="Notas de build">
     {% for comment in comments %}
@@ -23,34 +83,7 @@
     {% endfor %}
   </div>
   {% endif %}
-</section>
 
-<section id="estudos" class="posts-section">
-  <h2>Estudos &amp; Anotações</h2>
-
-  {% if posts %}
-  <ul class="post-list">
-    {% for post in posts %}
-    <li class="post-item">
-      {% if post.date %}
-      <div class="post-meta">
-        <time>{{ post.date }}</time>
-      </div>
-      {% endif %}
-      <a class="post-title" href="{{ post.url }}">{{ post.title }}</a>
-      {% if post.summary %}<p class="post-summary">{{ post.summary }}</p>{% endif %}
-      {% if post.tags %}
-      <div class="tags">
-        {% for tag in post.tags %}
-        <span class="tag">#{{ tag }}</span>
-        {% endfor %}
-      </div>
-      {% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-  {% else %}
-  <p class="empty">Nenhum estudo publicado ainda.</p>
-  {% endif %}
+  <p class="now-updated">Atualizado em {{ site.now.updated_at }}</p>
 </section>
 {% endblock %}

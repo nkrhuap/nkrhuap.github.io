@@ -12,6 +12,19 @@ use crate::markdown::render_markdown;
 use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
 
 #[derive(Debug, Clone, Serialize)]
+pub struct ProjectItem {
+    pub title: String,
+    pub url: String,
+    pub description: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct NowSection {
+    pub paragraphs: Vec<String>,
+    pub updated_at: String,
+}
+
+#[derive(Debug, Clone, Serialize)]
 pub struct SiteConfig {
     pub title: String,
     pub author: String,
@@ -20,6 +33,9 @@ pub struct SiteConfig {
     pub github: String,
     pub linkedin: String,
     pub email: String,
+    pub building: Vec<ProjectItem>,
+    pub projects: Vec<ProjectItem>,
+    pub now: NowSection,
 }
 
 impl Default for SiteConfig {
@@ -32,6 +48,27 @@ impl Default for SiteConfig {
             github: "https://github.com/nkrhuap".to_string(),
             linkedin: "https://www.linkedin.com/in/henzo-ayres".to_string(),
             email: "".to_string(),
+            building: vec![
+                ProjectItem {
+                    title: "nkrhuap_ssg".to_string(),
+                    url: "https://github.com/nkrhuap/nkrhuap.github.io".to_string(),
+                    description: "Gerador estático em Rust para converter notas do Notion em HTML minimalista.".to_string(),
+                },
+            ],
+            projects: vec![
+                ProjectItem {
+                    title: "nkrhuap.github.io".to_string(),
+                    url: "https://github.com/nkrhuap/nkrhuap.github.io".to_string(),
+                    description: "Blog pessoal e caderno de estudos publicado via GitHub Actions.".to_string(),
+                },
+            ],
+            now: NowSection {
+                paragraphs: vec![
+                    "Aprofundando estudos em orquestração de containers, arquitetura de sistemas distribuídos e desenvolvimento de ferramentas em Rust.".to_string(),
+                    "Organizando anotações técnicas do Notion em um formato direto, leve e sem distrações visuais.".to_string(),
+                ],
+                updated_at: "07/12/2026".to_string(),
+            },
         }
     }
 }

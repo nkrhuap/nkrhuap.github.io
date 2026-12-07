@@ -1,26 +1,14 @@
 :root {
-  --bg: #f7f5f0;
-  --surface: #ffffff;
-  --text: #141413;
-  --muted: #57554f;
-  --border: #d6d2c8;
-  --rule-strong: #141413;
-  --code-bg: #ece9e1;
+  --bg: #111111;
+  --surface: #141414;
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --subtle: #888888;
+  --accent: #ff00ff;
+  --code-bg: #1a1a1a;
   --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --geist-mono: "Geist Mono", var(--mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111110;
-    --surface: #181816;
-    --text: #ebe9e2;
-    --muted: #a19e95;
-    --border: #2c2b28;
-    --rule-strong: #ebe9e2;
-    --code-bg: #1c1c1a;
-  }
 }
 
 *,
@@ -40,24 +28,22 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  line-height: 1.62;
+  line-height: 1.65;
 }
 
 .container {
-  max-width: 780px;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 1.75rem 1.5rem 4rem;
+  padding: 2.25rem 1.5rem 5rem;
 }
 
-/* Topbar: tabs ("sobre mim", "blog") e marca ("nkrhuap") alinhados à direita */
+/* Topbar limpa sem linhas divisórias */
 .topbar {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: 0.75rem 0 0.85rem;
-  margin-bottom: 2.5rem;
-  border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--border);
+  padding: 0.25rem 0;
+  margin-bottom: 4rem;
   font-family: var(--geist-mono);
 }
 
@@ -79,19 +65,17 @@ body {
   text-transform: lowercase;
   color: var(--muted);
   text-decoration: none;
-  padding: 0.25rem 0.65rem;
-  border: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.15s ease;
 }
 
 .tab:hover {
   color: var(--text);
-  border-color: var(--border);
 }
 
 .topbar-sep {
-  color: var(--border);
-  font-size: 0.9rem;
+  color: var(--subtle);
+  font-size: 0.85rem;
   user-select: none;
 }
 
@@ -103,25 +87,23 @@ body {
   text-decoration: none;
 }
 
-/* Perfil / Cabeçalho editorial */
+/* Cabeçalho do perfil */
 .profile {
-  padding-bottom: 2rem;
-  margin-bottom: 2rem;
-  border-bottom: 3px double var(--rule-strong);
+  max-width: 65ch;
+  margin-bottom: 4.5rem;
 }
 
-.kicker {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
+.profile-icon {
+  width: 58px;
+  height: 58px;
+  fill: var(--accent);
+  display: block;
+  margin-bottom: 1.75rem;
 }
 
 .profile h1,
 .author-title {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.45rem;
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -132,28 +114,133 @@ body {
   letter-spacing: -0.025em;
 }
 
-.profile-icon {
-  width: 44px;
-  height: 44px;
-  fill: #ff00ff;
-  display: block;
-  margin-bottom: 0.75rem;
-}
-
 .asterisk-icon {
   width: 0.8em;
   height: 0.8em;
-  fill: #ff00ff;
+  fill: var(--accent);
   flex-shrink: 0;
 }
 
-.build-comments {
-  margin-top: 1.35rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
+.role {
+  margin: 0 0 1rem;
+  color: var(--subtle);
+  font-family: var(--geist-mono);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.bio {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.profile-links {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.profile-links a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: var(--subtle);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.profile-links a:hover {
+  text-decoration-color: var(--accent);
+}
+
+/* Grid minimalista de 3 colunas (inspirado em paco.me) */
+.three-col-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.75rem;
+  margin-bottom: 4.5rem;
+}
+
+@media (min-width: 760px) {
+  .three-col-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.col-heading {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--subtle);
+  margin: 0 0 1.25rem;
+  letter-spacing: 0.01em;
+}
+
+.col-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 1.35rem;
+}
+
+.col-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.col-link,
+.col-link-plain {
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.col-link-plain {
+  text-decoration: none;
+}
+
+.col-link:hover {
+  color: #ffffff;
+  text-decoration-color: var(--accent);
+}
+
+.col-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Seção Agora / Now */
+.now-section {
+  max-width: 65ch;
+  margin-bottom: 4.5rem;
+}
+
+.now-prose p {
+  margin: 0 0 1rem;
+  font-size: 0.98rem;
+  color: var(--muted);
+}
+
+.now-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.build-comments {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
 }
 
 .build-comment {
@@ -171,118 +258,96 @@ body {
 .comment-date {
   font-family: var(--geist-mono);
   font-size: 0.78rem;
-  color: var(--muted);
+  color: var(--subtle);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.role {
-  margin: 0 0 0.75rem;
-  color: var(--muted);
-  font-size: 0.92rem;
-  font-weight: 500;
+.now-updated {
+  margin: 1.25rem 0 0;
+  font-family: var(--geist-mono);
+  font-size: 0.78rem;
+  color: var(--subtle);
 }
 
-.bio {
-  margin: 0 0 0.9rem;
+/* Lista de posts (/blog/) */
+.posts-section {
   max-width: 65ch;
 }
 
-.profile-links {
-  display: flex;
-  gap: 1rem;
+.posts-section h2 {
   font-size: 0.85rem;
   font-weight: 500;
-}
-
-.profile-links a {
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-/* Lista de estudos em formato tabloide */
-.posts-section h2 {
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--text);
-  margin: 0 0 1.25rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--rule-strong);
+  color: var(--subtle);
+  margin: 0 0 1.5rem;
 }
 
 .post-list {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem 2rem;
-}
-
-.post-item {
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
 }
 
 .post-meta {
   display: flex;
   gap: 0.45rem;
   align-items: center;
+  font-family: var(--geist-mono);
   font-size: 0.78rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
+  color: var(--subtle);
+  margin-bottom: 0.25rem;
 }
 
 .post-title {
   display: inline-block;
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.25;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--text);
-  text-decoration: none;
-  letter-spacing: -0.015em;
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 4px;
 }
 
 .post-title:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-color: var(--accent);
 }
 
 .post-summary {
-  margin: 0.5rem 0 0;
+  margin: 0.4rem 0 0;
   color: var(--muted);
   font-size: 0.94rem;
-  text-align: justify;
-  hyphens: auto;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 0.65rem;
+  margin-top: 0.55rem;
 }
 
 .tag {
   font-family: var(--mono);
   font-size: 0.75rem;
-  color: var(--muted);
+  color: var(--subtle);
 }
 
-/* Página de artigo em formato tabloide */
+/* Página de artigo (/posts/...) e /sobre/ */
+.article {
+  max-width: 68ch;
+}
+
 .back-link {
   display: inline-block;
-  margin-bottom: 1.25rem;
-  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: var(--muted);
+  color: var(--subtle);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .back-link:hover {
@@ -290,9 +355,7 @@ body {
 }
 
 .article-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 3px double var(--rule-strong);
+  margin-bottom: 2.25rem;
 }
 
 .article-header h1 {
@@ -301,6 +364,16 @@ body {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
+}
+
+.kicker {
+  font-family: var(--geist-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--subtle);
+  margin-bottom: 0.45rem;
 }
 
 .prose {
@@ -313,17 +386,14 @@ body {
 .prose h2,
 .prose h3,
 .prose h4 {
-  margin: 1.5rem 0 0.65rem;
+  margin: 1.75rem 0 0.65rem;
   line-height: 1.25;
   letter-spacing: -0.015em;
   text-align: left;
-  break-after: avoid;
 }
 
 .prose h2 {
   font-size: 1.35rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid var(--border);
 }
 
 .prose h3 {
@@ -336,7 +406,7 @@ body {
 .prose ol,
 .prose blockquote,
 .prose pre {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
 }
 
 .prose ul,
@@ -362,11 +432,10 @@ body {
 
 .prose pre {
   background: var(--code-bg);
-  padding: 0.9rem;
-  border: 1px solid var(--border);
+  padding: 1rem;
+  border-radius: 4px;
   overflow-x: auto;
   text-align: left;
-  break-inside: avoid;
 }
 
 .prose pre code {
@@ -378,15 +447,13 @@ body {
 .prose blockquote {
   margin-left: 0;
   padding-left: 0.9rem;
-  border-left: 2px solid var(--rule-strong);
+  border-left: 2px solid var(--subtle);
   color: var(--muted);
-  break-inside: avoid;
 }
 
 .prose img {
   max-width: 100%;
   height: auto;
-  break-inside: avoid;
 }
 
 .prose a {
@@ -394,12 +461,16 @@ body {
   text-underline-offset: 3px;
 }
 
+.empty {
+  color: var(--subtle);
+  font-size: 0.92rem;
+}
+
+/* Rodapé sem linha divisória */
 .site-footer {
-  margin-top: 3.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule-strong);
+  margin-top: 5rem;
   display: flex;
   justify-content: space-between;
   font-size: 0.8rem;
-  color: var(--muted);
+  color: var(--subtle);
 }
