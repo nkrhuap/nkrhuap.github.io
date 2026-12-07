@@ -49,7 +49,7 @@
   </div>
 
   <div class="grid-col">
-    <h2 class="col-heading">Estudos &amp; Anotações</h2>
+    <h2 class="col-heading">Notas</h2>
     {% if posts %}
     <ul class="col-list">
       {% for post in posts %}
@@ -66,10 +66,13 @@
 </section>
 
 <section id="agora" class="now-section">
-  <h2 class="col-heading">Agora</h2>
+  <div class="now-header">
+    <h2 class="col-heading">Agora</h2>
+    <span class="now-updated">Atualizado em {{ site.now.updated_at }}</span>
+  </div>
   <div class="now-prose">
     {% for paragraph in site.now.paragraphs %}
-    <p>{{ paragraph }}</p>
+    <p>{{ paragraph | safe }}</p>
     {% endfor %}
   </div>
 
@@ -83,7 +86,5 @@
     {% endfor %}
   </div>
   {% endif %}
-
-  <p class="now-updated">Atualizado em {{ site.now.updated_at }}</p>
 </section>
 {% endblock %}

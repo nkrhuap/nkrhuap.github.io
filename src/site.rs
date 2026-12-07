@@ -42,9 +42,9 @@ impl Default for SiteConfig {
     fn default() -> Self {
         Self {
             title: "Henzo Ayres — nkrhuap".to_string(),
-            author: "nkrhuap".to_string(),
+            author: "Henzo Ayres • nkrhuap".to_string(),
             role: "Neuromantecista".to_string(),
-            bio: "Anotações de estudos pessoais sobre sistemas distribuídos, infraestrutura e engenharia de software.".to_string(),
+            bio: "Iniciei minha carreira na Locaweb, empresa nacional brasileira de hospedagem de sites, onde fui Analista de Suporte Técnico N1 e N2 por volta de dois anos. Deixei a Locaweb em dezembro de 2025 e desde então venho me empenhando para desenvolver projetos pessoais.".to_string(),
             github: "https://github.com/nkrhuap".to_string(),
             linkedin: "https://www.linkedin.com/in/henzo-ayres".to_string(),
             email: "".to_string(),
@@ -64,8 +64,8 @@ impl Default for SiteConfig {
             ],
             now: NowSection {
                 paragraphs: vec![
-                    "Aprofundando estudos em orquestração de containers, arquitetura de sistemas distribuídos e desenvolvimento de ferramentas em Rust.".to_string(),
-                    "Organizando anotações técnicas do Notion em um formato direto, leve e sem distrações visuais.".to_string(),
+                    r#"Empenhado em dominar as habilidades de DevOps descritas pelo <a href="https://www.ibm.com/br-pt/think/topics/devops" target="_blank" rel="noopener">artigo da IBM</a>."#.to_string(),
+                    "Tenho grande interesse no mundo da computação de alto desempenho e redes de baixa latência, o low-level brilha meus olhos.".to_string(),
                 ],
                 updated_at: "07/12/2026".to_string(),
             },

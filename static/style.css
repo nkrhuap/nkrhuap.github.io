@@ -108,7 +108,7 @@ body {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--geist-mono);
-  font-size: 2.4rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -226,6 +226,18 @@ body {
   margin-bottom: 4.5rem;
 }
 
+.now-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.now-header .col-heading {
+  margin: 0;
+}
+
 .now-prose p {
   margin: 0 0 1rem;
   font-size: 0.98rem;
@@ -236,8 +248,21 @@ body {
   margin-bottom: 0;
 }
 
+.now-prose a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.22);
+  text-underline-offset: 4px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.now-prose a:hover {
+  color: #ffffff;
+  text-decoration-color: var(--accent);
+}
+
 .build-comments {
-  margin-top: 1.5rem;
+  margin-top: 1.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -247,7 +272,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
+  gap: 1.5rem;
   font-size: 0.92rem;
 }
 
@@ -264,10 +289,10 @@ body {
 }
 
 .now-updated {
-  margin: 1.25rem 0 0;
   font-family: var(--geist-mono);
   font-size: 0.78rem;
   color: var(--subtle);
+  white-space: nowrap;
 }
 
 /* Lista de posts (/blog/) */
