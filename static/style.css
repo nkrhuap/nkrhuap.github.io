@@ -29,7 +29,7 @@
 }
 
 html {
-  font-size: 16px;
+  font-size: 100%;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
 }
@@ -253,17 +253,11 @@ body {
 }
 
 .prose {
-  font-size: 0.98rem;
+  font-size: 1.0625rem;
+  line-height: 1.72;
+  max-width: 68ch;
   text-align: justify;
   hyphens: auto;
-}
-
-@media (min-width: 780px) {
-  .prose {
-    column-count: 2;
-    column-gap: 2.5rem;
-    column-rule: 1px solid var(--border);
-  }
 }
 
 .prose h2,
@@ -277,13 +271,13 @@ body {
 }
 
 .prose h2 {
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   padding-bottom: 0.25rem;
   border-bottom: 1px solid var(--border);
 }
 
 .prose h3 {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 700;
 }
 
