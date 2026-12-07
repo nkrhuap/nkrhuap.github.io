@@ -62,7 +62,7 @@ u:hover {
 
 /* Cabeçalho do perfil */
 .profile {
-  max-width: 65ch;
+  max-width: 74ch;
   margin-bottom: 4.5rem;
 }
 
@@ -105,7 +105,7 @@ u:hover {
 .bio {
   margin: 0 0 1.25rem;
   color: var(--muted);
-  max-width: 60ch;
+  max-width: 70ch;
 }
 
 .profile-links {
