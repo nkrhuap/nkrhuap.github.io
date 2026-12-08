@@ -3,13 +3,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use minijinja::{context, path_loader, Environment};
+use minijinja::{Environment, context, path_loader};
 use serde::Serialize;
 use walkdir::WalkDir;
 
 use crate::comments::sync_comments;
 use crate::markdown::render_markdown;
-use crate::notion::{parse_notion_document, slugify, strip_notion_id, Post};
+use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ProjectItem {
@@ -78,7 +78,7 @@ impl Default for SiteConfig {
             ],
             now: NowSection {
                 paragraphs: vec![
-                    r#"Empenhado em dominar as habilidades de DevOps descritas pelo <a href="https://www.ibm.com/br-pt/think/topics/devops" target="_blank" rel="noopener">artigo da IBM</a>."#.to_string(),
+                    r#"Empenhado em dominar as habilidades de DevOps descritas pelo <a href="https://www.ibm.com/br-pt/think/topics/devops" target="_blank" rel="noopener">artigo da IBM</a>. Desenvolvendo minha engine em paralelo, focando em otimização. Tenho adorado consumir conteúdo de O-RAN e O-Cloud, estou buscando meu lugar neste ambiente, com diversos interesses."#.to_string(),
                 ],
                 updated_at: "07/12/2026".to_string(),
             },
