@@ -26,8 +26,14 @@ Quebras de linha: use `<br>`, `</br>`, `<br/>` ou quebras reais (no PowerShell, 
 
 Recuo de uma linha: comece a linha com `>`. Use `>>`, `>>>` ou `>>>>` para níveis maiores.
 
+Lista com marcadores: comece a linha com `- ` (hífen seguido de espaço). Linhas como `-3 graus` ou `-> seta` continuam sendo texto normal.
+
 ```text
 Texto normal
 > linha recuada um nível
 >> linha recuada dois níveis
+- item de lista
+> - item de lista recuado
 ```
+
+Use sempre a forma `--comment "..."` para o texto; assim um comentário que começa com `-` não é confundido com uma opção da CLI.

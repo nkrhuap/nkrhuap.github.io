@@ -69,8 +69,13 @@ fn escape_html(input: &str) -> String {
     out
 }
 
-/// Renders a comment as safe HTML. A line starting with `>` (or `>>`, `>>>`...)
-/// is indented by that many levels; everything else is escaped.
+/// Renders a comment as safe HTML.
+///
+/// - A line starting with `>` (or `>>`, `>>>`...) is indented by that many levels.
+/// - After the indentation, a line starting with `- ` is rendered as a bullet item.
+///
+/// The bullet marker requires a following space/tab and non-empty content, so text
+/// such as `-3 graus` or `-> seta` is left untouched. Everything is escaped.
 pub fn render_comment_html(text: &str) -> String {
     let mut rendered = Vec::new();
 
@@ -92,13 +97,34 @@ pub fn render_comment_html(text: &str) -> String {
             }
         }
 
+        let (is_bullet, rest) = match rest.strip_prefix('-') {
+            Some(after) => {
+                let after = after
+                    .strip_prefix(' ')
+                    .or_else(|| after.strip_prefix('\t'));
+                match after {
+                    Some(content) if !content.trim_start().is_empty() => {
+                        (true, content.trim_start())
+                    }
+                    _ => (false, rest),
+                }
+            }
+            None => (false, rest),
+        };
+
         let escaped = escape_html(rest);
+        let inner = if is_bullet {
+            format!("<span class=\"comment-bullet\">{escaped}</span>")
+        } else {
+            escaped
+        };
+
         if depth == 0 {
-            rendered.push(escaped);
+            rendered.push(inner);
         } else {
             let level = depth.min(4);
             rendered.push(format!(
-                "<span class=\"comment-indent comment-indent-{level}\">{escaped}</span>"
+                "<span class=\"comment-indent comment-indent-{level}\">{inner}</span>"
             ));
         }
     }
@@ -262,5 +288,41 @@ mod tests {
             render_comment_html("intro\n> item\n>> sub\nplain <b>"),
             "intro<br><span class=\"comment-indent comment-indent-1\">item</span><br><span class=\"comment-indent comment-indent-2\">sub</span><br>plain &lt;b&gt;"
         );
+    }
+
+    #[test]
+    fn renders_bullet_lists() {
+        assert_eq!(
+            render_comment_html("- um\n-\tdois"),
+            "<span class=\"comment-bullet\">um</span><br><span class=\"comment-bullet\">dois</span>"
+        );
+        assert_eq!(
+            render_comment_html("> - item\n>> - sub"),
+            "<span class=\"comment-indent comment-indent-1\"><span class=\"comment-bullet\">item</span></span><br><span class=\"comment-indent comment-indent-2\"><span class=\"comment-bullet\">sub</span></span>"
+        );
+    }
+
+    #[test]
+    fn bullet_marker_does_not_swallow_ordinary_dashes() {
+        assert_eq!(render_comment_html("-3 graus"), "-3 graus");
+        assert_eq!(render_comment_html("-> seta"), "-&gt; seta");
+        assert_eq!(render_comment_html("--flag"), "--flag");
+        assert_eq!(render_comment_html("- "), "- ");
+    }
+
+    #[test]
+    fn bullet_text_survives_yaml_roundtrip() {
+        let entries = vec![CommentEntry {
+            text: "- item um\n- item dois".into(),
+            timestamp: 1_700_000_000,
+            date: "01/01/2024 00:00".into(),
+            ttl_days: 7,
+        }];
+
+        let yaml = serde_yaml::to_string(&entries).unwrap();
+        let parsed: Vec<CommentEntry> = serde_yaml::from_str(&yaml).unwrap();
+
+        assert_eq!(parsed.len(), 1);
+        assert_eq!(parsed[0].text, entries[0].text);
     }
 }

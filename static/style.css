@@ -271,6 +271,23 @@ u:hover {
   padding-left: 5em;
 }
 
+.comment-bullet {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-left: 1.1em;
+  text-indent: -1.1em;
+  vertical-align: top;
+}
+
+.comment-bullet::before {
+  content: "•";
+  display: inline-block;
+  width: 1.1em;
+  text-indent: 0;
+  color: var(--subtle);
+}
+
 .comment-date {
   font-family: var(--geist-mono);
   font-size: 0.78rem;
