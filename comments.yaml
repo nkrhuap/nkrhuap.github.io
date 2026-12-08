@@ -1,6 +1,6 @@
 - text: |-
     A partir de quarta vou iniciar o Módulo 05: ConfigMaps, Secrets e External Secrets no curso de Kubernetes na Prática - PUCPR/CPQD. Ainda preciso registrar as anotações dos módulos anteriores, mas tá indo. 
-    Nesse módulo vou aprender sobre:
+    >Nesse módulo vou aprender sobre:
     >>ConfigMaps: gerenciar configurações de aplicações;
     >>Secrets: armazenamento seguro de dados sensíveis;
     >>Injeção de variáveis de ambiente e montagem de volumes;
