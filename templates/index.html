@@ -81,7 +81,7 @@
   <div class="build-comments" aria-label="Notas de build">
     {% for comment in comments %}
     <div class="build-comment">
-      <span class="comment-text">{{ comment.text }}</span>
+      <span class="comment-text">{{ comment.text | comment_html | safe }}</span>
       <time class="comment-date">{{ comment.date }}</time>
     </div>
     {% endfor %}

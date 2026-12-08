@@ -13,3 +13,21 @@ nkrhuap.github.io/
 ├── static/              # CSS minimalista, fontes, favicon
 └── dist/                # Saída gerada (ignorada no git por causa do GitHub Actions)
 ```
+
+# Comentários de build
+
+Criar um comentário:
+
+```bash
+cargo run -- build --comment "texto do comentário"
+```
+
+Quebras de linha: use `<br>`, `</br>`, `<br/>` ou quebras reais (no PowerShell, `` `n ``).
+
+Recuo de uma linha: comece a linha com `>`. Use `>>`, `>>>` ou `>>>>` para níveis maiores.
+
+```text
+Texto normal
+> linha recuada um nível
+>> linha recuada dois níveis
+```

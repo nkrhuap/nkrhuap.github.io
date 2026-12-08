@@ -7,7 +7,7 @@ use minijinja::{Environment, context, path_loader};
 use serde::Serialize;
 use walkdir::WalkDir;
 
-use crate::comments::sync_comments;
+use crate::comments::{render_comment_html, sync_comments};
 use crate::markdown::render_markdown;
 use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
 
@@ -112,6 +112,7 @@ pub fn build_site(
 
     let mut env = Environment::new();
     env.set_loader(path_loader(templates_dir));
+    env.add_filter("comment_html", |value: &str| render_comment_html(value));
 
     let index_tmpl = env
         .get_template("index.html")

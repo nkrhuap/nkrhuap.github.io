@@ -54,6 +54,58 @@ fn normalize_line_breaks(text: &str) -> String {
     out
 }
 
+fn escape_html(input: &str) -> String {
+    let mut out = String::with_capacity(input.len());
+    for ch in input.chars() {
+        match ch {
+            '&' => out.push_str("&amp;"),
+            '<' => out.push_str("&lt;"),
+            '>' => out.push_str("&gt;"),
+            '"' => out.push_str("&quot;"),
+            '\'' => out.push_str("&#39;"),
+            _ => out.push(ch),
+        }
+    }
+    out
+}
+
+/// Renders a comment as safe HTML. A line starting with `>` (or `>>`, `>>>`...)
+/// is indented by that many levels; everything else is escaped.
+pub fn render_comment_html(text: &str) -> String {
+    let mut rendered = Vec::new();
+
+    for line in text.split('\n') {
+        let mut depth = 0usize;
+        let mut rest = line;
+
+        loop {
+            let trimmed = rest.trim_start();
+            match trimmed.strip_prefix('>') {
+                Some(after) => {
+                    depth += 1;
+                    rest = after;
+                }
+                None => {
+                    rest = trimmed;
+                    break;
+                }
+            }
+        }
+
+        let escaped = escape_html(rest);
+        if depth == 0 {
+            rendered.push(escaped);
+        } else {
+            let level = depth.min(4);
+            rendered.push(format!(
+                "<span class=\"comment-indent comment-indent-{level}\">{escaped}</span>"
+            ));
+        }
+    }
+
+    rendered.join("<br>")
+}
+
 pub fn now_unix() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -202,5 +254,13 @@ mod tests {
         );
         assert_eq!(normalize_line_breaks("keep <b>bold</b>"), "keep <b>bold</b>");
         assert_eq!(normalize_line_breaks("no tags"), "no tags");
+    }
+
+    #[test]
+    fn renders_indentation_and_escapes_html() {
+        assert_eq!(
+            render_comment_html("intro\n> item\n>> sub\nplain <b>"),
+            "intro<br><span class=\"comment-indent comment-indent-1\">item</span><br><span class=\"comment-indent comment-indent-2\">sub</span><br>plain &lt;b&gt;"
+        );
     }
 }

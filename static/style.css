@@ -250,6 +250,27 @@ u:hover {
   white-space: pre-line;
 }
 
+.comment-indent {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.comment-indent-1 {
+  padding-left: 1.25em;
+}
+
+.comment-indent-2 {
+  padding-left: 2.5em;
+}
+
+.comment-indent-3 {
+  padding-left: 3.75em;
+}
+
+.comment-indent-4 {
+  padding-left: 5em;
+}
+
 .comment-date {
   font-family: var(--geist-mono);
   font-size: 0.78rem;
