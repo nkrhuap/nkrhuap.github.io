@@ -22,6 +22,38 @@ fn default_ttl_days() -> u64 {
     DEFAULT_TTL_DAYS
 }
 
+/// Converts `<br>`, `</br>`, `<br/>` (and spacing/case variants) to real line breaks.
+fn normalize_line_breaks(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+
+    while let Some(start) = rest.find('<') {
+        out.push_str(&rest[..start]);
+        match rest[start..].find('>') {
+            Some(rel_end) => {
+                let end = start + rel_end;
+                let tag: String = rest[start + 1..end]
+                    .chars()
+                    .filter(|c| !c.is_whitespace())
+                    .collect();
+                if matches!(tag.to_lowercase().as_str(), "br" | "/br" | "br/" | "/br/") {
+                    out.push('\n');
+                } else {
+                    out.push_str(&rest[start..=end]);
+                }
+                rest = &rest[end + 1..];
+            }
+            None => {
+                out.push_str(&rest[start..]);
+                rest = "";
+            }
+        }
+    }
+
+    out.push_str(rest);
+    out
+}
+
 pub fn now_unix() -> u64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -75,11 +107,19 @@ pub fn sync_comments(path: &Path, new_comment: Option<&str>) -> Result<Vec<Comme
 
     let mut modified = false;
 
+    for entry in &mut entries {
+        let normalized = normalize_line_breaks(&entry.text);
+        if normalized != entry.text {
+            entry.text = normalized;
+            modified = true;
+        }
+    }
+
     if let Some(text) = new_comment.map(str::trim).filter(|t| !t.is_empty()) {
         entries.insert(
             0,
             CommentEntry {
-                text: text.to_string(),
+                text: normalize_line_breaks(text),
                 timestamp: now,
                 date: format_brt_date(now),
                 ttl_days: DEFAULT_TTL_DAYS,
@@ -152,5 +192,15 @@ mod tests {
         let active = filter_and_limit(entries, now);
         let texts: Vec<&str> = active.iter().map(|c| c.text.as_str()).collect();
         assert_eq!(texts, vec!["1", "2", "3"]);
+    }
+
+    #[test]
+    fn normalizes_br_tags_to_line_breaks() {
+        assert_eq!(
+            normalize_line_breaks("a<br>b</br>c<BR/>d<br />e"),
+            "a\nb\nc\nd\ne"
+        );
+        assert_eq!(normalize_line_breaks("keep <b>bold</b>"), "keep <b>bold</b>");
+        assert_eq!(normalize_line_breaks("no tags"), "no tags");
     }
 }

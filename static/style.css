@@ -247,6 +247,7 @@ u:hover {
 
 .comment-text {
   color: var(--text);
+  white-space: pre-line;
 }
 
 .comment-date {
