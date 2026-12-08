@@ -3,13 +3,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use minijinja::{Environment, context, path_loader};
+use minijinja::{Environment, ronment};
 use serde::Serialize;
 use walkdir::WalkDir;
 
 use crate::comments::{render_comment_html, sync_comments};
 use crate::markdown::render_markdown;
-use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
+use crate::notion::{_document, Post, slugify, strip_notion_id};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ProjectItem {
@@ -69,13 +69,7 @@ impl Default for SiteConfig {
                     description: "Ainda prototipando este aqui...".to_string(),
                 },
             ],
-            projects: vec![
-                ProjectItem {
-                    title: "nkrhuap.github.io".to_string(),
-                    url: "https://github.com/nkrhuap/nkrhuap.github.io".to_string(),
-                    description: "Blog pessoal e caderno de estudos publicado via GitHub Actions.".to_string(),
-                },
-            ],
+            projects: vec![],
             now: NowSection {
                 paragraphs: vec![
                     r#"Empenhado em dominar as habilidades de DevOps descritas pelo <a href="https://www.ibm.com/br-pt/think/topics/devops" target="_blank" rel="noopener">artigo da IBM</a>. Desenvolvendo minha engine em paralelo, focando em otimização. Tenho adorado consumir conteúdo de O-RAN e O-Cloud, estou buscando meu lugar neste ambiente, com diversos interesses."#.to_string(),
