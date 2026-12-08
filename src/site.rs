@@ -3,13 +3,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use minijinja::{Environment, ronment};
+use minijinja::{context, path_loader, Environment};
 use serde::Serialize;
 use walkdir::WalkDir;
 
 use crate::comments::{render_comment_html, sync_comments};
 use crate::markdown::render_markdown;
-use crate::notion::{_document, Post, slugify, strip_notion_id};
+use crate::notion::{parse_notion_document, slugify, strip_notion_id, Post};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ProjectItem {
