@@ -127,8 +127,8 @@ u:hover {
   text-decoration-color: var(--accent);
 }
 
-/* Grid minimalista de 3 colunas (inspirado em paco.me) */
-.three-col-grid {
+/* Grid minimalista de 2 colunas (inspirado em paco.me) */
+.two-col-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2.75rem;
@@ -136,10 +136,19 @@ u:hover {
 }
 
 @media (min-width: 760px) {
-  .three-col-grid {
-    grid-template-columns: repeat(3, 1fr);
+  .two-col-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 2.5rem;
   }
+}
+
+.two-col-grid .col-heading {
+  font-family: var(--geist-mono);
+}
+
+.col-projects .col-link,
+.col-projects .col-link-plain {
+  font-family: var(--geist-mono);
 }
 
 .col-heading {
@@ -309,6 +318,7 @@ u:hover {
 }
 
 .posts-section h2 {
+  font-family: var(--geist-mono);
   font-size: 0.85rem;
   font-weight: 500;
   color: var(--subtle);

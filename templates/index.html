@@ -16,9 +16,9 @@
   </div>
 </section>
 
-<section id="estudos" class="three-col-grid" aria-label="Projetos e Estudos">
-  <div class="grid-col">
-    <h2 class="col-heading">Desenvolvendo</h2>
+<section id="estudos" class="two-col-grid" aria-label="Projetos e Estudos">
+  <div class="grid-col col-projects">
+    <h2 class="col-heading">Projeto</h2>
     <ul class="col-list">
       {% for item in site.building %}
       <li class="col-item">
@@ -30,12 +30,6 @@
         <p class="col-desc">{{ item.description }}</p>
       </li>
       {% endfor %}
-    </ul>
-  </div>
-
-  <div class="grid-col">
-    <h2 class="col-heading">Projetos</h2>
-    <ul class="col-list">
       {% for item in site.projects %}
       <li class="col-item">
         {% if item.url %}
