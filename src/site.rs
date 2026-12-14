@@ -3,13 +3,13 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use minijinja::{context, path_loader, Environment};
+use minijinja::{Environment, context, path_loader};
 use serde::Serialize;
 use walkdir::WalkDir;
 
 use crate::comments::{render_comment_html, sync_comments};
 use crate::markdown::render_markdown;
-use crate::notion::{parse_notion_document, slugify, strip_notion_id, Post};
+use crate::notion::{Post, parse_notion_document, slugify, strip_notion_id};
 
 #[derive(Debug, Clone, Serialize)]
 pub struct ProjectItem {
@@ -63,11 +63,11 @@ impl Default for SiteConfig {
                     url: "https://github.com/nkrhuap/nkrhuap-cloud-native-lab".to_string(),
                     description: "Um laboratório K8s para funções de rede O-RAN/O-Cloud para sistemas distribuídos de baixa latência em Rust.".to_string(),
                 },
-                 ProjectItem {
-                    title: "nkrhuap-p2p-nic".to_string(),
-                    url: "https://github.com/nkrhuap/nkrhuap-p2p-nic".to_string(),
-                    description: "Ainda prototipando este aqui...".to_string(),
-                },
+//                 ProjectItem {
+//                    title: "nkrhuap-p2p-nic".to_string(),
+//                    url: "https://github.com/nkrhuap/nkrhuap-p2p-nic".to_string(),
+//                    description: "Ainda prototipando este aqui...".to_string(),
+//                },
             ],
             projects: vec![],
             now: NowSection {
